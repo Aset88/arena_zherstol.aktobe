@@ -3,105 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arena Zher Stol</title>
+<title>Arena Zher Stol — Жер үстелі мен орындық жалға беру | Ақтөбе</title>
+<meta name="description" content="Ақтөбе қаласында той, құдалық, мерекеге жер үстелі мен орындық жалға беру. Жеткізу және орнату қызметі.">
 <style>
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f5f5f5;
-text-align:center;
-}
-header{
-background:#222;
-color:white;
-padding:20px;
-}
-h1{
-margin:0;
-font-size:32px;
-}
-.hero{
-padding:40px 20px;
-}
-.hero img{
-width:90%;
-max-width:600px;
-border-radius:15px;
-}
-.btn{
-display:inline-block;
-margin-top:20px;
-padding:15px 30px;
-background:#25D366;
-color:white;
-text-decoration:none;
-font-size:20px;
-border-radius:10px;
-}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-padding:20px;
-}
-.card{
-background:white;
-padding:15px;
-border-radius:12px;
-box-shadow:0 2px 10px rgba(0,0,0,.1);
-}
-footer{
-padding:20px;
-background:#222;
-color:white;
-margin-top:30px;
-}
+  :root{
+    --gold:#c9a24b;
+    --gold-dark:#a9822f;
+    --ink:#1c1a17;
+    --cream:#faf6ee;
+    --whatsapp:#25D366;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    text-align:center;
+  }
+  a{color:inherit;}
+
+  /* Top bar */
+  .topbar{
+    background:var(--ink);
+    color:#fff;
+    padding:12px 16px;
+    font-size:14px;
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .topbar span{opacity:.9;}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    padding:90px 20px 110px;
+    background:
+      linear-gradient(180deg, rgba(20,17,12,.55), rgba(20,17,12,.75)),
+      url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color:#fff;
+  }
+  .hero .logo-mark{
+    font-size:14px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    margin:0 0 14px;
+    font-size:44px;
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  .hero p.subtitle{
+    margin:0 auto 8px;
+    max-width:560px;
+    font-size:18px;
+    color:#f1e9d8;
+  }
+  .hero p.location{
+    margin:0 0 34px;
+    color:var(--gold);
+    font-size:15px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .btn{
+    display:inline-block;
+    padding:16px 34px;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    border-radius:50px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-whatsapp{
+    background:var(--whatsapp);
+    color:#fff;
+    box-shadow:0 8px 24px rgba(37,211,102,.35);
+  }
+  .btn-whatsapp:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    margin-left:12px;
+    background:transparent;
+    border:2px solid var(--gold);
+    color:var(--gold);
+  }
+
+  /* Section titles */
+  .section{padding:64px 20px;}
+  .section h2{
+    font-size:30px;
+    margin:0 0 8px;
+  }
+  .section .kicker{
+    color:var(--gold-dark);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:13px;
+    font-weight:700;
+    margin:0 0 10px;
+  }
+  .section .lead{
+    max-width:520px;
+    margin:0 auto 40px;
+    color:#5a5347;
+  }
+
+  /* Products */
+  .products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:24px;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .card{
+    background:#fff;
+    padding:32px 22px;
+    border-radius:16px;
+    box-shadow:0 6px 24px rgba(28,26,23,.08);
+    border-top:3px solid var(--gold);
+  }
+  .card .icon{
+    font-size:34px;
+    margin-bottom:14px;
+  }
+  .card h3{margin:0 0 8px;font-size:20px;}
+  .card p{margin:0;color:#6b6357;font-size:15px;}
+
+  /* Gallery */
+  .gallery{
+    background:var(--ink);
+    color:#fff;
+  }
+  .gallery .kicker{color:var(--gold);}
+  .gallery .lead{color:#cfc6b4;}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .gallery-grid img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:14px;
+    display:block;
+  }
+
+  /* Why us */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:28px;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .why-grid div h3{margin:10px 0 6px;font-size:18px;}
+  .why-grid div p{margin:0;color:#6b6357;font-size:14px;}
+  .why-grid .num{
+    display:inline-flex;
+    width:44px;height:44px;
+    align-items:center;justify-content:center;
+    border-radius:50%;
+    background:var(--gold);
+    color:#fff;
+    font-weight:700;
+  }
+
+  /* CTA band */
+  .cta{
+    background:linear-gradient(120deg,var(--gold-dark),var(--gold));
+    color:#fff;
+    padding:56px 20px;
+  }
+  .cta h2{margin:0 0 10px;font-size:28px;}
+  .cta p{margin:0 0 26px;color:#fff6e6;}
+  .cta .btn-whatsapp{background:#fff;color:var(--whatsapp);}
+
+  footer{
+    padding:40px 20px 28px;
+    background:var(--ink);
+    color:#cfc6b4;
+    font-size:15px;
+  }
+  footer .foot-title{
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  footer .foot-links{
+    margin:18px 0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  footer .foot-links a{
+    color:#fff;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.25);
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:14px;
+  }
+  footer .copy{
+    margin-top:24px;
+    font-size:12px;
+    color:#8a8272;
+  }
+
+  /* Floating WhatsApp button */
+  .float-wa{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    background:var(--whatsapp);
+    width:58px;height:58px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    z-index:100;
+  }
+  .float-wa svg{width:30px;height:30px;fill:#fff;}
+
+  @media(max-width:520px){
+    .hero h1{font-size:32px;}
+    .btn-ghost{display:block;margin:14px auto 0;width:fit-content;}
+  }
 </style>
 </head>
 <body>
 
-<header>
-<h1>Arena Zher Stol</h1>
-<p>Жер үстелі мен орындықтарды жалға беру</p>
-</header>
-
-<div class="hero">
-<h2>Той • Құдалық • Мереке • Іс-шара</h2>
-<p>Ақтөбе қаласы</p>
-
-<a class="btn" href="https://wa.me/77024071188">
-WhatsApp арқылы тапсырыс беру
-</a>
+<div class="topbar">
+  <span>📍 Ақтөбе қаласы</span>
+  <span>📞 +7 (700) 721-95-80</span>
+  <span>🕒 Күн сайын 09:00–21:00</span>
 </div>
 
-<div class="products">
+<section class="hero">
+  <div class="logo-mark">Arena Zher Stol</div>
+  <h1>Жер үстелі мен орындықтарды<br>жалға беру</h1>
+  <p class="subtitle">Той • Құдалық • Мереке • Іс-шара — салтанатты дастарқаныңызды әдемі әрі ыңғайлы етіп жасаймыз</p>
+  <p class="location">Ақтөбе қаласы бойынша жеткізу</p>
+  <a class="btn btn-whatsapp" href="https://wa.me/77007219580" target="_blank" rel="noopener">
+    WhatsApp арқылы тапсырыс беру
+  </a>
+  <a class="btn btn-ghost" href="tel:+77007219580">Қоңырау шалу</a>
+</section>
 
-<div class="card">
-<h3>Жер үстелі</h3>
-<p>Таза әрі сапалы үстелдер</p>
-</div>
+<section class="section">
+  <p class="kicker">Қызметтер</p>
+  <h2>Не жалға береміз</h2>
+  <p class="lead">Барлық жабдық таза, тексерілген және іс-шараңызға уақытылы жеткізіледі</p>
+  <div class="products">
+    <div class="card">
+      <div class="icon">🪑</div>
+      <h3>Жер үстелі</h3>
+      <p>Таза әрі сапалы, әртүрлі өлшемдегі жер үстелдері</p>
+    </div>
+    <div class="card">
+      <div class="icon">💺</div>
+      <h3>Орындықтар</h3>
+      <p>Жұмсақ әрі ыңғайлы, барлық жасқа лайық орындықтар</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚚</div>
+      <h3>Жеткізу және орнату</h3>
+      <p>Ақтөбе бойынша тез жеткізу, орнату қызметі</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧼</div>
+      <h3>Тазалық кепілдігі</h3>
+      <p>Әр жалдаудан кейін толық тазалау және дезинфекция</p>
+    </div>
+  </div>
+</section>
 
-<div class="card">
-<h3>Орындық</h3>
-<p>Ыңғайлы орындықтар</p>
-</div>
+<section class="section gallery">
+  <p class="kicker">Галерея</p>
+  <h2 style="color:#fff;">Дайын дастарқандар</h2>
+  <p class="lead">Біздің жиһазбен безендірілген той-мерекелерден үзінділер</p>
+  <div class="gallery-grid">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=70" alt="Той дастарқаны">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=600&q=70" alt="Мерекелік үстел">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=70" alt="Іс-шара безендіру">
+  </div>
+</section>
 
-<div class="card">
-<h3>Жеткізу</h3>
-<p>Ақтөбе бойынша жеткізу</p>
-</div>
+<section class="section">
+  <p class="kicker">Неге бізбен?</p>
+  <h2>Артықшылықтарымыз</h2>
+  <div class="why-grid">
+    <div>
+      <span class="num">1</span>
+      <h3>Қолжетімді баға</h3>
+      <p>Ақтөбедегі ең тиімді жалдау бағасы</p>
+    </div>
+    <div>
+      <span class="num">2</span>
+      <h3>Уақытылы жеткізу</h3>
+      <p>Іс-шараға дейін дәл уақытында алып келеміз</p>
+    </div>
+    <div>
+      <span class="num">3</span>
+      <h3>Толық жинақ</h3>
+      <p>Үстел мен орындық жиынтығы бірге дайын</p>
+    </div>
+  </div>
+</section>
 
-</div>
+<section class="cta">
+  <h2>Тапсырыс беруге дайынсыз ба?</h2>
+  <p>Бүгін хабарласыңыз — қолжетімді күндерді бірге тексеріп аламыз</p>
+  <a class="btn btn-whatsapp" href="https://wa.me/77007219580" target="_blank" rel="noopener">
+    WhatsApp арқылы жазу
+  </a>
+</section>
 
 <footer>
-
-Instagram: @arenda_zherstol.aktobe
-
-<br><br>
-
-Телефон: +7 (702) 407-11-88
-
+  <div class="foot-title">Arena Zher Stol</div>
+  <div>Ақтөбе қаласы бойынша жер үстелі мен орындық жалға беру</div>
+  <div class="foot-links">
+    <a href="https://wa.me/77007219580" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="tel:+77007219580">+7 (700) 721-95-80</a>
+    <a href="https://instagram.com/arenda_zherstol.aktobe" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="copy">© 2026 Arena Zher Stol. Барлық құқықтар қорғалған.</div>
 </footer>
+
+<a class="float-wa" href="https://wa.me/77007219580" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.9 6.484L4 29l7.71-1.87A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.818c-1.94 0-3.75-.545-5.29-1.49l-.38-.226-4.573 1.11 1.13-4.46-.248-.396A9.77 9.77 0 0 1 5.182 15c0-5.965 4.854-10.818 10.819-10.818S26.818 9.035 26.818 15 21.966 24.818 16.001 24.818zm5.86-8.14c-.32-.16-1.892-.933-2.185-1.04-.293-.107-.507-.16-.72.16-.213.32-.827 1.04-1.014 1.253-.187.213-.373.24-.693.08-.32-.16-1.35-.497-2.573-1.585-.951-.848-1.593-1.895-1.78-2.215-.187-.32-.02-.493.14-.653.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.734-.987-2.374-.26-.624-.524-.54-.72-.55-.187-.008-.4-.01-.613-.01-.213 0-.56.08-.853.4-.293.32-1.12 1.094-1.12 2.668 0 1.574 1.147 3.094 1.307 3.307.16.213 2.256 3.445 5.467 4.83.764.33 1.36.527 1.826.674.767.244 1.466.21 2.018.127.616-.092 1.892-.774 2.16-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/></svg>
+</a>
 
 </body>
 </html>
