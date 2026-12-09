@@ -3,336 +3,385 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arena Zher Stol — Жер үстелі мен орындық жалға беру | Ақтөбе</title>
-<meta name="description" content="Ақтөбе қаласында той, құдалық, мерекеге жер үстелі мен орындық жалға беру. Жеткізу және орнату қызметі.">
+<title>Arena Zher Stol — Премиум жалдау қызметі | Ақтөбе</title>
+<meta name="description" content="Ақтөбе қаласында той, құдалық, мерекеге жер үстелі мен орындық жалға беру. Премиум сапа, тегін жеткізу, уақытылы орнату.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --gold:#c9a24b;
-    --gold-dark:#a9822f;
-    --ink:#1c1a17;
-    --cream:#faf6ee;
-    --whatsapp:#25D366;
+    --bg:#0d0c0a;
+    --bg-soft:#151210;
+    --card:#1c1813;
+    --card-line:#2b251c;
+    --gold:#d8ae55;
+    --gold-soft:#c9a24b;
+    --text:#f3ede1;
+    --muted:#aa9f8a;
   }
   *{box-sizing:border-box;}
   body{
     margin:0;
-    font-family:'Segoe UI',Arial,sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    text-align:center;
+    font-family:'Inter',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
   }
-  a{color:inherit;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .eyebrow{
+    color:var(--gold);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:12px;
+    font-weight:700;
+    margin:0 0 12px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
 
-  /* Top bar */
-  .topbar{
-    background:var(--ink);
-    color:#fff;
-    padding:12px 16px;
-    font-size:14px;
-    display:flex;
-    justify-content:center;
-    gap:24px;
-    flex-wrap:wrap;
+  /* Header */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;
+    background:rgba(13,12,10,.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--card-line);
   }
-  .topbar span{opacity:.9;}
+  .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;letter-spacing:1px;}
+  .logo span{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-top:2px;}
+  header.nav nav{display:none;gap:28px;font-size:14px;color:var(--muted);}
+  header.nav nav a:hover{color:var(--gold);}
+  .nav-wa{
+    background:var(--gold);
+    color:#1a1407;
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+  }
+  @media(min-width:860px){
+    header.nav nav{display:flex;}
+  }
 
   /* Hero */
   .hero{
-    position:relative;
-    padding:90px 20px 110px;
-    background:
-      linear-gradient(180deg, rgba(20,17,12,.55), rgba(20,17,12,.75)),
-      url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    color:#fff;
+    display:flex;flex-direction:column;gap:40px;
+    padding:48px 20px 20px;
+    max-width:1180px;margin:0 auto;
   }
-  .hero .logo-mark{
-    font-size:14px;
-    letter-spacing:4px;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin-bottom:18px;
-  }
-  .hero h1{
-    margin:0 0 14px;
-    font-size:44px;
-    font-weight:700;
-    letter-spacing:1px;
-  }
-  .hero p.subtitle{
-    margin:0 auto 8px;
-    max-width:560px;
-    font-size:18px;
-    color:#f1e9d8;
-  }
-  .hero p.location{
-    margin:0 0 34px;
-    color:var(--gold);
-    font-size:15px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-  }
+  .hero-left h1{font-size:34px;line-height:1.25;font-weight:700;color:var(--text);}
+  .hero-left h1 span{color:var(--gold);}
+  .hero-sub{color:var(--muted);font-size:15px;line-height:1.7;max-width:460px;margin:16px 0 26px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;}
   .btn{
-    display:inline-block;
-    padding:16px 34px;
-    text-decoration:none;
-    font-size:18px;
-    font-weight:600;
-    border-radius:50px;
-    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:30px;font-size:14px;font-weight:700;
+    white-space:nowrap;
   }
-  .btn-whatsapp{
-    background:var(--whatsapp);
-    color:#fff;
-    box-shadow:0 8px 24px rgba(37,211,102,.35);
-  }
-  .btn-whatsapp:hover{transform:translateY(-2px);}
-  .btn-ghost{
-    margin-left:12px;
-    background:transparent;
-    border:2px solid var(--gold);
-    color:var(--gold);
-  }
-
-  /* Section titles */
-  .section{padding:64px 20px;}
-  .section h2{
-    font-size:30px;
-    margin:0 0 8px;
-  }
-  .section .kicker{
-    color:var(--gold-dark);
-    letter-spacing:3px;
-    text-transform:uppercase;
-    font-size:13px;
-    font-weight:700;
-    margin:0 0 10px;
-  }
-  .section .lead{
-    max-width:520px;
-    margin:0 auto 40px;
-    color:#5a5347;
-  }
-
-  /* Products */
-  .products{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:24px;
-    max-width:1000px;
-    margin:0 auto;
-  }
-  .card{
-    background:#fff;
-    padding:32px 22px;
-    border-radius:16px;
-    box-shadow:0 6px 24px rgba(28,26,23,.08);
-    border-top:3px solid var(--gold);
-  }
-  .card .icon{
-    font-size:34px;
-    margin-bottom:14px;
-  }
-  .card h3{margin:0 0 8px;font-size:20px;}
-  .card p{margin:0;color:#6b6357;font-size:15px;}
-
-  /* Gallery */
-  .gallery{
-    background:var(--ink);
-    color:#fff;
-  }
-  .gallery .kicker{color:var(--gold);}
-  .gallery .lead{color:#cfc6b4;}
-  .gallery-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:16px;
-    max-width:1100px;
-    margin:0 auto;
-  }
-  .gallery-grid img{
+  .btn-gold{background:var(--gold);color:#1a1407;}
+  .btn-outline{border:1.5px solid var(--card-line);color:var(--text);}
+  .btn-gold-outline{border:1.5px solid var(--gold);color:var(--gold);}
+  .hero-features{display:flex;gap:26px;flex-wrap:wrap;}
+  .hero-features div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
+  .hero-features svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;}
+  .hero-right img{
+    border-radius:20px;
     width:100%;
-    height:230px;
+    aspect-ratio:4/3;
     object-fit:cover;
-    border-radius:14px;
-    display:block;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  @media(min-width:900px){
+    .hero{flex-direction:row;align-items:center;padding-top:64px;}
+    .hero-left,.hero-right{flex:1;}
+    .hero-left h1{font-size:46px;}
   }
 
-  /* Why us */
-  .why-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:28px;
-    max-width:900px;
-    margin:0 auto;
+  /* Category pills */
+  .cat-row{
+    display:flex;gap:12px;overflow-x:auto;
+    padding:28px 20px 8px;
+    max-width:1180px;margin:0 auto;
+    scrollbar-width:none;
   }
-  .why-grid div h3{margin:10px 0 6px;font-size:18px;}
-  .why-grid div p{margin:0;color:#6b6357;font-size:14px;}
-  .why-grid .num{
-    display:inline-flex;
-    width:44px;height:44px;
-    align-items:center;justify-content:center;
-    border-radius:50%;
-    background:var(--gold);
-    color:#fff;
-    font-weight:700;
+  .cat-row::-webkit-scrollbar{display:none;}
+  .cat-pill{
+    flex:0 0 auto;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:16px 22px;
+    border-radius:16px;
+    border:1px solid var(--card-line);
+    background:var(--bg-soft);
+    min-width:92px;
+  }
+  .cat-pill.active{background:var(--gold);border-color:var(--gold);}
+  .cat-pill.active svg,.cat-pill.active span{color:#1a1407;}
+  .cat-pill svg{width:26px;height:26px;color:var(--gold);}
+  .cat-pill span{font-size:12px;color:var(--text);font-weight:600;}
+
+  /* About split */
+  .about{
+    display:flex;flex-direction:column;gap:36px;
+    padding:70px 20px;
+    max-width:1180px;margin:0 auto;
+  }
+  .about-media{position:relative;border-radius:20px;overflow:hidden;}
+  .about-media img{aspect-ratio:4/3;object-fit:cover;}
+  .play-btn{
+    position:absolute;left:20px;bottom:20px;
+    display:flex;align-items:center;gap:10px;
+    background:rgba(13,12,10,.75);
+    backdrop-filter:blur(4px);
+    padding:10px 18px 10px 10px;
+    border-radius:40px;
+    font-size:13px;font-weight:600;
+  }
+  .play-btn .circle{
+    width:34px;height:34px;border-radius:50%;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;color:#1a1407;
+  }
+  .about-text h2{font-size:28px;color:var(--text);margin-bottom:18px;}
+  .about-text h2 span{color:var(--gold);}
+  .about-text p{color:var(--muted);line-height:1.8;font-size:15px;margin-bottom:26px;}
+  @media(min-width:900px){
+    .about{flex-direction:row;align-items:center;}
+    .about-media,.about-text{flex:1;}
   }
 
-  /* CTA band */
-  .cta{
-    background:linear-gradient(120deg,var(--gold-dark),var(--gold));
-    color:#fff;
-    padding:56px 20px;
+  /* Featured */
+  .featured{padding:30px 20px 70px;max-width:1180px;margin:0 auto;}
+  .featured-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:28px;flex-wrap:wrap;gap:10px;
   }
-  .cta h2{margin:0 0 10px;font-size:28px;}
-  .cta p{margin:0 0 26px;color:#fff6e6;}
-  .cta .btn-whatsapp{background:#fff;color:var(--whatsapp);}
+  .featured-head h2{font-size:26px;color:var(--text);}
+  .featured-head a{color:var(--gold);font-size:13px;font-weight:700;}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+  }
+  .p-card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .p-card .img-wrap{position:relative;}
+  .p-card img{aspect-ratio:4/3;object-fit:cover;}
+  .p-card .heart{
+    position:absolute;top:12px;right:12px;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(13,12,10,.6);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text);
+  }
+  .p-card .info{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .p-card h3{font-size:15px;color:var(--text);font-weight:600;font-family:'Inter',sans-serif;}
+  .p-card .price{color:var(--gold);font-size:13px;font-weight:700;margin-top:4px;}
+  .p-card .order-btn{
+    width:38px;height:38px;border-radius:50%;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1a1407;
+  }
+
+  /* CTA banner */
+  .cta-banner{
+    max-width:1180px;margin:0 auto 70px;
+    background:linear-gradient(120deg,#1c1813,#241d14);
+    border:1px solid var(--card-line);
+    border-radius:24px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  .cta-text{padding:40px 30px;}
+  .cta-text h2{font-size:26px;color:var(--text);margin-bottom:14px;}
+  .cta-text h2 span{color:var(--gold);}
+  .cta-text p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:24px;max-width:420px;}
+  .cta-img{height:220px;object-fit:cover;}
+  @media(min-width:860px){
+    .cta-banner{flex-direction:row;align-items:center;}
+    .cta-text{flex:1.1;padding:50px;}
+    .cta-img{flex:1;height:100%;min-height:320px;}
+  }
 
   footer{
-    padding:40px 20px 28px;
-    background:var(--ink);
-    color:#cfc6b4;
-    font-size:15px;
+    border-top:1px solid var(--card-line);
+    padding:46px 20px 30px;
+    text-align:center;
   }
-  footer .foot-title{
-    color:#fff;
-    font-size:20px;
-    font-weight:700;
-    margin-bottom:6px;
+  footer .logo{display:inline-block;margin-bottom:10px;}
+  footer p{color:var(--muted);font-size:14px;margin:0 0 20px;}
+  .foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px;}
+  .foot-links a{
+    border:1px solid var(--card-line);
+    padding:10px 18px;border-radius:30px;font-size:13px;color:var(--text);
   }
-  footer .foot-links{
-    margin:18px 0;
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-  }
-  footer .foot-links a{
-    color:#fff;
-    text-decoration:none;
-    border:1px solid rgba(255,255,255,.25);
-    padding:10px 18px;
-    border-radius:30px;
-    font-size:14px;
-  }
-  footer .copy{
-    margin-top:24px;
-    font-size:12px;
-    color:#8a8272;
-  }
+  .foot-links a:hover{border-color:var(--gold);color:var(--gold);}
+  footer .copy{color:#6b6353;font-size:12px;}
 
-  /* Floating WhatsApp button */
   .float-wa{
-    position:fixed;
-    right:18px;
-    bottom:18px;
-    background:var(--whatsapp);
-    width:58px;height:58px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 8px 20px rgba(0,0,0,.3);
-    z-index:100;
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    background:#25D366;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
   }
-  .float-wa svg{width:30px;height:30px;fill:#fff;}
-
-  @media(max-width:520px){
-    .hero h1{font-size:32px;}
-    .btn-ghost{display:block;margin:14px auto 0;width:fit-content;}
-  }
+  .float-wa svg{width:28px;height:28px;fill:#fff;}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <span>📍 Ақтөбе қаласы</span>
-  <span>📞 +7 (700) 721-95-80</span>
-  <span>🕒 Күн сайын 09:00–21:00</span>
+<header class="nav">
+  <div class="logo">ARENA<br>ZHER STOL<span>ЖАЛДАУ ҚЫЗМЕТІ • АҚТӨБЕ</span></div>
+  <nav>
+    <a href="#top">Басты бет</a>
+    <a href="#categories">Қызметтер</a>
+    <a href="#about">Біз туралы</a>
+    <a href="#featured">Бағасы</a>
+  </nav>
+  <a class="nav-wa" href="https://wa.me/77007219580" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="eyebrow">Той • Құдалық • Мереке • Іс-шара</p>
+    <h1>Мерекеңізді <span>әдемі дастарқанмен</span> безендіріңіз</h1>
+    <p class="hero-sub">Ақтөбе қаласында жер үстелі мен орындықтарды жалға береміз. Жеткізу, орнату және жинау қызметінің бәрі біздің қолымызда.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#featured">Бағаларды көру →</a>
+      <a class="btn btn-outline" href="https://wa.me/77007219580" target="_blank" rel="noopener">WhatsApp-пен жазу</a>
+    </div>
+    <div class="hero-features">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3L21 9l-5 4.6L17.3 20 12 16.6 6.7 20 8 13.6 3 9l6.1-.7z"/></svg> Премиум сапа</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="9" width="12" height="8" rx="1"/><path d="M14 11h4l4 3.5V17h-8z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg> Тегін жеткізу</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Уақытылы орнату</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="Мерекелік дастарқан">
+  </div>
+</section>
+
+<div class="cat-row" id="categories">
+  <div class="cat-pill active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10h20M4 10v9M20 10v9M2 10l1.2-4h17.6L22 10"/></svg>
+    <span>Үстелдер</span>
+  </div>
+  <div class="cat-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 12h16v4H4z"/><path d="M5 16v4M19 16v4"/></svg>
+    <span>Орындықтар</span>
+  </div>
+  <div class="cat-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7c2 2 4-2 6 0s4-2 6 0 4-2 4 0v3c-2-2-4 2-6 0s-4 2-6 0-4 2-4 0z"/></svg>
+    <span>Тысы</span>
+  </div>
+  <div class="cat-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 2 2 4 0 6-2-2-2-4 0-6z"/><path d="M12 9v12M8 21h8"/><path d="M12 9c-3 0-5 2-5 4 2 1 4 0 5-2 1 2 3 3 5 2 0-2-2-4-5-4z"/></svg>
+    <span>Безендіру</span>
+  </div>
+  <div class="cat-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="6"/><path d="M9.5 21h5M10 16.5h4"/></svg>
+    <span>Жарық</span>
+  </div>
+  <div class="cat-pill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="9" width="12" height="8" rx="1"/><path d="M14 11h4l4 3.5V17h-8z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg>
+    <span>Жеткізу</span>
+  </div>
 </div>
 
-<section class="hero">
-  <div class="logo-mark">Arena Zher Stol</div>
-  <h1>Жер үстелі мен орындықтарды<br>жалға беру</h1>
-  <p class="subtitle">Той • Құдалық • Мереке • Іс-шара — салтанатты дастарқаныңызды әдемі әрі ыңғайлы етіп жасаймыз</p>
-  <p class="location">Ақтөбе қаласы бойынша жеткізу</p>
-  <a class="btn btn-whatsapp" href="https://wa.me/77007219580" target="_blank" rel="noopener">
-    WhatsApp арқылы тапсырыс беру
-  </a>
-  <a class="btn btn-ghost" href="tel:+77007219580">Қоңырау шалу</a>
-</section>
-
-<section class="section">
-  <p class="kicker">Қызметтер</p>
-  <h2>Не жалға береміз</h2>
-  <p class="lead">Барлық жабдық таза, тексерілген және іс-шараңызға уақытылы жеткізіледі</p>
-  <div class="products">
-    <div class="card">
-      <div class="icon">🪑</div>
-      <h3>Жер үстелі</h3>
-      <p>Таза әрі сапалы, әртүрлі өлшемдегі жер үстелдері</p>
-    </div>
-    <div class="card">
-      <div class="icon">💺</div>
-      <h3>Орындықтар</h3>
-      <p>Жұмсақ әрі ыңғайлы, барлық жасқа лайық орындықтар</p>
-    </div>
-    <div class="card">
-      <div class="icon">🚚</div>
-      <h3>Жеткізу және орнату</h3>
-      <p>Ақтөбе бойынша тез жеткізу, орнату қызметі</p>
-    </div>
-    <div class="card">
-      <div class="icon">🧼</div>
-      <h3>Тазалық кепілдігі</h3>
-      <p>Әр жалдаудан кейін толық тазалау және дезинфекция</p>
-    </div>
+<section class="about" id="about">
+  <div class="about-media">
+    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80" alt="Безендірілген той залы">
+    <div class="play-btn"><span class="circle">▶</span> Жұмысымызды көру</div>
+  </div>
+  <div class="about-text">
+    <p class="eyebrow">Arena Zher Stol туралы</p>
+    <h2>Әр мерекеге <span>шынайы көркемдік</span> сыйлаймыз</h2>
+    <p>Біз Ақтөбе қаласында той, құдалық және басқа да салтанатты іс-шараларға арналған жер үстелі мен орындықтарды жалға береміз. Жабдықтарымыз таза, тексерілген және уақытылы жеткізіледі — сіз тек мерекенің өзіне назар аударасыз.</p>
+    <a class="btn btn-gold-outline" href="https://wa.me/77007219580" target="_blank" rel="noopener">Көбірек білу →</a>
   </div>
 </section>
 
-<section class="section gallery">
-  <p class="kicker">Галерея</p>
-  <h2 style="color:#fff;">Дайын дастарқандар</h2>
-  <p class="lead">Біздің жиһазбен безендірілген той-мерекелерден үзінділер</p>
-  <div class="gallery-grid">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=70" alt="Той дастарқаны">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=600&q=70" alt="Мерекелік үстел">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=70" alt="Іс-шара безендіру">
+<section class="featured" id="featured">
+  <div class="featured-head">
+    <h2>Жалдауға ұсынамыз</h2>
+    <a href="https://wa.me/77007219580" target="_blank" rel="noopener">Барлық баға туралы жазу →</a>
+  </div>
+  <div class="grid">
+
+    <div class="p-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=500&q=80" alt="Жер үстелі">
+        <div class="heart">♡</div>
+      </div>
+      <div class="info">
+        <div>
+          <h3>Жер үстелі</h3>
+          <div class="price">3 000 ₸ / күні</div>
+        </div>
+        <a class="order-btn" href="https://wa.me/77007219580?text=Сәлеметсіз бе, жер үстелін жалдағым келеді" target="_blank" rel="noopener">✓</a>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Орындық">
+        <div class="heart">♡</div>
+      </div>
+      <div class="info">
+        <div>
+          <h3>Орындық (жинақ)</h3>
+          <div class="price">500 ₸ / дана</div>
+        </div>
+        <a class="order-btn" href="https://wa.me/77007219580?text=Сәлеметсіз бе, орындық жалдағым келеді" target="_blank" rel="noopener">✓</a>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=80" alt="Үстел жиынтығы">
+        <div class="heart">♡</div>
+      </div>
+      <div class="info">
+        <div>
+          <h3>Толық жиынтық</h3>
+          <div class="price">3 200 ₸ / жиынтық</div>
+        </div>
+        <a class="order-btn" href="https://wa.me/77007219580?text=Сәлеметсіз бе, толық жиынтықты жалдағым келеді" target="_blank" rel="noopener">✓</a>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=80" alt="Жеткізу және орнату">
+        <div class="heart">♡</div>
+      </div>
+      <div class="info">
+        <div>
+          <h3>Жеткізу + орнату</h3>
+          <div class="price">Келісім бойынша</div>
+        </div>
+        <a class="order-btn" href="https://wa.me/77007219580?text=Сәлеметсіз бе, жеткізу қызметі туралы білгім келеді" target="_blank" rel="noopener">✓</a>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<section class="section">
-  <p class="kicker">Неге бізбен?</p>
-  <h2>Артықшылықтарымыз</h2>
-  <div class="why-grid">
-    <div>
-      <span class="num">1</span>
-      <h3>Қолжетімді баға</h3>
-      <p>Ақтөбедегі ең тиімді жалдау бағасы</p>
+<section class="wrap">
+  <div class="cta-banner">
+    <div class="cta-text">
+      <p class="eyebrow">Тегін кеңес</p>
+      <h2>Армандаған тойыңызды <span>бірге жасайық</span></h2>
+      <p>Қажетті жиынтықты таңдап беріңіз, қалғанын біз өзіміз ұйымдастырамыз — жеткізу, орнату, жинау.</p>
+      <a class="btn btn-gold" href="https://wa.me/77007219580" target="_blank" rel="noopener">Тегін кеңес алу →</a>
     </div>
-    <div>
-      <span class="num">2</span>
-      <h3>Уақытылы жеткізу</h3>
-      <p>Іс-шараға дейін дәл уақытында алып келеміз</p>
-    </div>
-    <div>
-      <span class="num">3</span>
-      <h3>Толық жинақ</h3>
-      <p>Үстел мен орындық жиынтығы бірге дайын</p>
-    </div>
+    <img class="cta-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Безендірілген дастарқан">
   </div>
 </section>
 
-<section class="cta">
-  <h2>Тапсырыс беруге дайынсыз ба?</h2>
-  <p>Бүгін хабарласыңыз — қолжетімді күндерді бірге тексеріп аламыз</p>
-  <a class="btn btn-whatsapp" href="https://wa.me/77007219580" target="_blank" rel="noopener">
-    WhatsApp арқылы жазу
-  </a>
-</section>
-
-<footer>
-  <div class="foot-title">Arena Zher Stol</div>
-  <div>Ақтөбе қаласы бойынша жер үстелі мен орындық жалға беру</div>
+<footer id="footer">
+  <div class="logo">ARENA<br>ZHER STOL<span>ЖАЛДАУ ҚЫЗМЕТІ • АҚТӨБЕ</span></div>
+  <p>Ақтөбе қаласы бойынша жер үстелі мен орындық жалға беру қызметі</p>
   <div class="foot-links">
     <a href="https://wa.me/77007219580" target="_blank" rel="noopener">WhatsApp</a>
     <a href="tel:+77007219580">+7 (700) 721-95-80</a>
