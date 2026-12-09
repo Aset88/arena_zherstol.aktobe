@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d0c0a;
-    --bg-soft:#151210;
-    --card:#1c1813;
-    --card-line:#2b251c;
-    --gold:#d8ae55;
+    --bg:#17130f;
+    --bg-soft:#1e1812;
+    --card:#241d15;
+    --card-line:#352c20;
+    --gold:#d6a85e;
     --gold-soft:#c9a24b;
     --text:#f3ede1;
-    --muted:#aa9f8a;
+    --muted:#a89a84;
   }
   *{box-sizing:border-box;}
   body{
@@ -85,13 +85,23 @@
   .hero-features{display:flex;gap:26px;flex-wrap:wrap;}
   .hero-features div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
   .hero-features svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;}
+  .hero-right{position:relative;}
+  .hero-right::before{
+    content:"";position:absolute;inset:-18% -14% auto auto;width:70%;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(214,168,94,.35),transparent 70%);
+    filter:blur(10px);z-index:0;pointer-events:none;
+  }
   .hero-right img{
+    position:relative;z-index:1;
     border-radius:20px;
     width:100%;
     aspect-ratio:4/3;
     object-fit:cover;
     box-shadow:0 20px 60px rgba(0,0,0,.5);
   }
+  .hero-dots{display:flex;justify-content:center;gap:6px;margin-top:14px;position:relative;z-index:1;}
+  .hero-dots span{width:6px;height:6px;border-radius:50%;background:var(--card-line);}
+  .hero-dots span.on{background:var(--gold);width:18px;border-radius:4px;}
   @media(min-width:900px){
     .hero{flex-direction:row;align-items:center;padding-top:64px;}
     .hero-left,.hero-right{flex:1;}
@@ -115,10 +125,10 @@
     background:var(--bg-soft);
     min-width:92px;
   }
-  .cat-pill.active{background:var(--gold);border-color:var(--gold);}
-  .cat-pill.active svg,.cat-pill.active span{color:#1a1407;}
-  .cat-pill svg{width:26px;height:26px;color:var(--gold);}
-  .cat-pill span{font-size:12px;color:var(--text);font-weight:600;}
+  .cat-pill svg{width:26px;height:26px;color:var(--muted);}
+  .cat-pill span{font-size:12px;color:var(--muted);font-weight:600;}
+  .cat-pill.active{border-color:var(--gold);background:var(--card);}
+  .cat-pill.active svg,.cat-pill.active span{color:var(--gold);}
 
   /* About split */
   .about{
@@ -152,11 +162,13 @@
   /* Featured */
   .featured{padding:30px 20px 70px;max-width:1180px;margin:0 auto;}
   .featured-head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    margin-bottom:28px;flex-wrap:wrap;gap:10px;
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:28px;flex-wrap:wrap;gap:16px;
   }
-  .featured-head h2{font-size:26px;color:var(--text);}
-  .featured-head a{color:var(--gold);font-size:13px;font-weight:700;}
+  .featured-head .left{display:flex;align-items:center;gap:16px;flex:1;min-width:200px;}
+  .featured-head h2{font-size:26px;color:var(--text);white-space:nowrap;}
+  .featured-head .line{height:1px;background:var(--card-line);flex:1;}
+  .featured-head a{color:var(--gold);font-size:13px;font-weight:700;white-space:nowrap;}
   .grid{
     display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
@@ -251,13 +263,14 @@
       <a class="btn btn-outline" href="https://wa.me/77007219580" target="_blank" rel="noopener">WhatsApp-пен жазу</a>
     </div>
     <div class="hero-features">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3L21 9l-5 4.6L17.3 20 12 16.6 6.7 20 8 13.6 3 9l6.1-.7z"/></svg> Премиум сапа</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg> Премиум сапа</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="9" width="12" height="8" rx="1"/><path d="M14 11h4l4 3.5V17h-8z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg> Тегін жеткізу</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Уақытылы орнату</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg> Сапа кепілдігі</div>
     </div>
   </div>
   <div class="hero-right">
     <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="Мерекелік дастарқан">
+    <div class="hero-dots"><span class="on"></span><span></span><span></span></div>
   </div>
 </section>
 
@@ -303,7 +316,7 @@
 
 <section class="featured" id="featured">
   <div class="featured-head">
-    <h2>Жалдауға ұсынамыз</h2>
+    <div class="left"><h2>Жалдауға ұсынамыз</h2><span class="line"></span></div>
     <a href="https://wa.me/77007219580" target="_blank" rel="noopener">Барлық баға туралы жазу →</a>
   </div>
   <div class="grid">
